@@ -1,0 +1,15 @@
+# Node / PCF build artifacts
+src/node_modules/
+src/out/
+src/*.pcfproj.bak
+
+# Environment / secrets
+.env
+*.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

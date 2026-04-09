@@ -1,0 +1,682 @@
+/* ============================================================
+   BlobDocumentControl.css — Fluent UI-inspired styles
+   Pure CSS, no inline styles in the TypeScript code.
+   ============================================================ */
+
+/* ── CSS Variables (Fluent UI tokens) ─────────────────────── */
+.blob-doc-control {
+  --primary: #0078d4;
+  --primary-hover: #106ebe;
+  --primary-active: #005a9e;
+  --text-primary: #323130;
+  --text-secondary: #605e5c;
+  --text-disabled: #a19f9d;
+  --border: #c8c6c4;
+  --border-hover: #a19f9d;
+  --bg-page: #ffffff;
+  --bg-light: #faf9f8;
+  --bg-hover: #f3f2f1;
+  --bg-selected: #edebe9;
+  --success: #107c10;
+  --success-bg: #dff6dd;
+  --error: #a80000;
+  --error-bg: #fde7e9;
+  --info: #0078d4;
+  --info-bg: #deecf9;
+  --warning: #d83b01;
+  --font: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  --radius: 2px;
+  --shadow: 0 1.6px 3.6px 0 rgba(0,0,0,0.13), 0 0.3px 0.9px 0 rgba(0,0,0,0.11);
+}
+
+/* ── Root ──────────────────────────────────────────────────── */
+.blob-doc-control {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+}
+
+.blob-doc-control *,
+.blob-doc-control *::before,
+.blob-doc-control *::after {
+  box-sizing: border-box;
+}
+
+/* ── Status / MessageBar Area ──────────────────────────────── */
+.blob-doc-control .status-area {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.blob-doc-control .messagebar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.4;
+  gap: 8px;
+}
+
+.blob-doc-control .messagebar.success {
+  background: var(--success-bg);
+  color: var(--success);
+  border-left: 3px solid var(--success);
+}
+
+.blob-doc-control .messagebar.error {
+  background: var(--error-bg);
+  color: var(--error);
+  border-left: 3px solid var(--error);
+}
+
+.blob-doc-control .messagebar.info {
+  background: var(--info-bg);
+  color: var(--info);
+  border-left: 3px solid var(--info);
+}
+
+.blob-doc-control .messagebar .msg-text {
+  flex: 1;
+}
+
+.blob-doc-control .messagebar .btn-dismiss {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: inherit;
+  padding: 0 2px;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.blob-doc-control .messagebar .btn-dismiss:hover {
+  opacity: 1;
+}
+
+/* ── Toolbar ───────────────────────────────────────────────── */
+.blob-doc-control .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.blob-doc-control .toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.blob-doc-control .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.blob-doc-control button {
+  font-family: var(--font);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  transition: background 0.1s, border-color 0.1s;
+  white-space: nowrap;
+}
+
+.blob-doc-control .btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+}
+
+.blob-doc-control .btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.blob-doc-control .btn-primary:active {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+
+.blob-doc-control .btn-primary:disabled {
+  background: var(--text-disabled);
+  border-color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.blob-doc-control .btn-default {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.blob-doc-control .btn-default:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.blob-doc-control .btn-default:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.blob-doc-control .btn-icon {
+  background: none;
+  border: none;
+  color: var(--primary);
+  padding: 4px 6px;
+  font-size: 13px;
+  border-radius: var(--radius);
+}
+
+.blob-doc-control .btn-icon:hover {
+  background: var(--bg-hover);
+}
+
+.blob-doc-control .btn-cancel {
+  background: none;
+  border: 1px solid var(--error);
+  color: var(--error);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.blob-doc-control .btn-cancel:hover {
+  background: var(--error-bg);
+}
+
+/* ── Search Input ──────────────────────────────────────────── */
+.blob-doc-control .search-input {
+  font-family: var(--font);
+  font-size: 14px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-width: 180px;
+  outline: none;
+  transition: border-color 0.1s;
+}
+
+.blob-doc-control .search-input:focus {
+  border-color: var(--primary);
+}
+
+.blob-doc-control .search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* ── Dropzone ──────────────────────────────────────────────── */
+.blob-doc-control .dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+  background: var(--bg-light);
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 8px;
+  cursor: default;
+  user-select: none;
+}
+
+.blob-doc-control .dropzone.drag-over {
+  border-color: var(--primary);
+  background: var(--info-bg);
+  color: var(--primary);
+}
+
+.blob-doc-control.mobile .dropzone {
+  display: none;
+}
+
+/* ── Progress Area ─────────────────────────────────────────── */
+.blob-doc-control .progress-area {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.blob-doc-control .progress-area.hidden {
+  display: none;
+}
+
+.blob-doc-control .progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.blob-doc-control .progress-bar-wrap {
+  height: 6px;
+  background: var(--bg-selected);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.blob-doc-control .progress-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.blob-doc-control .progress-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Loading Spinner ───────────────────────────────────────── */
+.blob-doc-control .loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+.blob-doc-control .loading-spinner.hidden {
+  display: none;
+}
+
+.blob-doc-control .spinner-ring {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--bg-selected);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: blob-spin 0.8s linear infinite;
+}
+
+@keyframes blob-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Empty State ───────────────────────────────────────────── */
+.blob-doc-control .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  gap: 8px;
+}
+
+.blob-doc-control .empty-state .empty-icon {
+  font-size: 32px;
+  opacity: 0.5;
+}
+
+/* ── Grid / Table ──────────────────────────────────────────── */
+.blob-doc-control .grid-wrapper {
+  overflow-x: auto;
+  flex: 1;
+}
+
+.blob-doc-control table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.blob-doc-control thead th {
+  background: var(--bg-light);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.blob-doc-control thead th.sortable {
+  cursor: pointer;
+}
+
+.blob-doc-control thead th.sortable:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.blob-doc-control thead th.sort-asc::after {
+  content: " ▲";
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.blob-doc-control thead th.sort-desc::after {
+  content: " ▼";
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.blob-doc-control tbody tr {
+  border-bottom: 1px solid var(--bg-hover);
+  transition: background 0.1s;
+}
+
+.blob-doc-control tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.blob-doc-control tbody td {
+  padding: 8px 10px;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.blob-doc-control .col-icon {
+  width: 36px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.blob-doc-control .col-name {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blob-doc-control .col-size,
+.blob-doc-control .col-date,
+.blob-doc-control .col-by {
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.blob-doc-control .col-actions {
+  width: 110px;
+  white-space: nowrap;
+}
+
+/* ── Cards (Mobile) ────────────────────────────────────────── */
+.blob-doc-control .cards-wrapper {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.blob-doc-control.mobile .cards-wrapper {
+  display: flex;
+}
+
+.blob-doc-control.mobile .grid-wrapper {
+  display: none;
+}
+
+.blob-doc-control .doc-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-page);
+  transition: background 0.1s;
+}
+
+.blob-doc-control .doc-card:hover {
+  background: var(--bg-hover);
+}
+
+.blob-doc-control .card-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.blob-doc-control .card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.blob-doc-control .card-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.blob-doc-control .card-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.blob-doc-control .card-actions {
+  flex-shrink: 0;
+  position: relative;
+}
+
+.blob-doc-control .overflow-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 100;
+  min-width: 120px;
+  display: none;
+  flex-direction: column;
+}
+
+.blob-doc-control .overflow-menu.open {
+  display: flex;
+}
+
+.blob-doc-control .overflow-menu button {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-primary);
+  border-radius: 0;
+}
+
+.blob-doc-control .overflow-menu button:hover {
+  background: var(--bg-hover);
+}
+
+/* ── Preview Modal ─────────────────────────────────────────── */
+.blob-doc-control .preview-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.blob-doc-control .preview-panel {
+  background: var(--bg-page);
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  width: 800px;
+  overflow: hidden;
+}
+
+.blob-doc-control .preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.blob-doc-control .preview-title {
+  font-weight: 600;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blob-doc-control .preview-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 2px 6px;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.blob-doc-control .preview-close:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.blob-doc-control .preview-body {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.blob-doc-control .preview-body iframe {
+  width: 100%;
+  height: 600px;
+  border: none;
+}
+
+.blob-doc-control .preview-body img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.blob-doc-control .preview-unavailable {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 32px;
+  font-size: 14px;
+}
+
+/* ── Sign-In Overlay ───────────────────────────────────────── */
+.blob-doc-control .signin-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(250, 249, 248, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.blob-doc-control .signin-overlay.hidden {
+  display: none;
+}
+
+.blob-doc-control .signin-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  padding: 32px;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+}
+
+.blob-doc-control .signin-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.blob-doc-control .signin-card p {
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.blob-doc-control .signin-btn {
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid var(--primary);
+  padding: 8px 24px;
+  font-size: 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  width: 100%;
+}
+
+.blob-doc-control .signin-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* ── Mobile toolbar overrides ─────────────────────────────── */
+.blob-doc-control.mobile .toolbar {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.blob-doc-control.mobile .toolbar-left,
+.blob-doc-control.mobile .toolbar-right {
+  flex-direction: column;
+  width: 100%;
+}
+
+.blob-doc-control.mobile .toolbar button,
+.blob-doc-control.mobile .toolbar .search-input {
+  width: 100%;
+}
+
+/* ── Read-Only Mode ────────────────────────────────────────── */
+.blob-doc-control.readonly .btn-upload,
+.blob-doc-control.readonly .dropzone,
+.blob-doc-control.readonly .progress-area {
+  display: none !important;
+}
+
+/* ── Utility ───────────────────────────────────────────────── */
+.blob-doc-control .hidden {
+  display: none !important;
+}
+
+.blob-doc-control .file-icon {
+  font-size: 18px;
+  line-height: 1;
+}

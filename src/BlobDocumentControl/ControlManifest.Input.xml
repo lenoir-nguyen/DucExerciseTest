@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="DucDemo" constructor="BlobDocumentControl" version="0.0.1"
+           display-name-key="Blob Document Control"
+           description-key="Document management panel for Azure Blob Storage"
+           control-type="standard">
+
+    <external-service-usage enabled="true">
+      <domain>login.microsoftonline.com</domain>
+      <domain>TBD_API_DOMAIN</domain>
+    </external-service-usage>
+
+    <!-- Bound field — attaches control to a form field (virtual placement) -->
+    <property name="sampleProperty"
+              display-name-key="Bound Field"
+              description-key="The field this control is bound to"
+              of-type="SingleLine.Text"
+              usage="bound"
+              required="true" />
+
+    <!-- API base URL (e.g. https://your-api.azurewebsites.net) -->
+    <property name="apiBaseUrl"
+              display-name-key="API Base URL"
+              description-key="Base URL of the backend API"
+              of-type="SingleLine.URL"
+              usage="input"
+              required="true"
+              default-value="TBD_API_BASE_URL" />
+
+    <!-- OAuth2 scope for token acquisition (e.g. api://client-id/access_as_user) -->
+    <property name="apiScope"
+              display-name-key="API Scope"
+              description-key="OAuth2 scope for token acquisition"
+              of-type="SingleLine.Text"
+              usage="input"
+              required="true"
+              default-value="TBD_API_SCOPE" />
+
+    <!-- Chunk size threshold in MB; files larger than this use chunked upload -->
+    <property name="chunkSizeThreshold"
+              display-name-key="Chunk Size Threshold (MB)"
+              description-key="File size threshold in MB for chunked upload"
+              of-type="Whole.None"
+              usage="input"
+              required="false"
+              default-value="10" />
+
+    <!-- Comma-separated list of allowed file extensions -->
+    <property name="allowedFileTypes"
+              display-name-key="Allowed File Types"
+              description-key="Comma-separated list of allowed file extensions"
+              of-type="SingleLine.Text"
+              usage="input"
+              required="false"
+              default-value=".pdf,.docx,.xlsx,.png,.jpg" />
+
+    <!-- Minimum height of the control in pixels -->
+    <property name="minHeight"
+              display-name-key="Minimum Height (px)"
+              description-key="Minimum height of the control in pixels"
+              of-type="Whole.None"
+              usage="input"
+              required="false"
+              default-value="400" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="css/BlobDocumentControl.css" order="1" />
+    </resources>
+  </control>
+</manifest>
